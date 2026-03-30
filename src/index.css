@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #003366;
+  --color-primary-light: #0055A4;
+  --color-secondary: #D32F2F;
+  --color-secondary-light: #EF5350;
+  --color-accent: #F0F4F8;
+  --color-background: #FFFFFF;
+}
+
+@layer base {
+  :root {
+    --brand-blue: #003366;
+    --brand-red: #D32F2F;
+    --brand-white: #FFFFFF;
+    --brand-gray: #F8FAFC;
+    --brand-text: #1E293B;
+  }
+
+  body {
+    background-color: var(--brand-white);
+    color: var(--brand-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-primary text-white rounded-lg font-medium transition-all hover:bg-primary-light hover:shadow-lg active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 bg-secondary text-white rounded-lg font-medium transition-all hover:bg-secondary-light hover:shadow-lg active:scale-95;
+  }
+
+  .card-premium {
+    @apply bg-white border border-slate-100 rounded-2xl shadow-sm p-6 transition-all hover:shadow-md;
+  }
+
+  .glass-header {
+    @apply sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-white/20;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 51, 102, 0.1);
+    border-radius: 20px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 51, 102, 0.2);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
